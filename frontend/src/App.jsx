@@ -20,7 +20,7 @@ export default function App() {
   const [createdTicketResult, setCreatedTicketResult] = useState(null);
 
   return (
-    <div className="min-h-screen bg-app font-sans text-slate-900 flex flex-col selection:bg-brand/10 selection:text-brand">
+    <div className="min-h-screen bg-[#eceef1] font-sans text-[#081e1c] flex flex-col selection:bg-[#993430]/15 selection:text-[#081e1c]">
       {/* Hide customer navbar on admin dashboard to match reference Screen 6 */}
       {!isAdmin && <Navbar />}
 

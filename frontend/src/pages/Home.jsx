@@ -1,273 +1,263 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import {
-  Mic,
-  Search,
-  FileText,
-  Cpu,
-  ShieldCheck,
-  Building2,
-  Volume2,
-  ArrowRight,
-  Sparkles,
-} from 'lucide-react';
+
+const WORKFLOW_STEPS = [
+  {
+    number: '1',
+    title: 'Record grievance',
+    body: 'Speak naturally for up to 45 seconds. Live visualizer and waveform feedback confirm voice capture.',
+    output: 'Live waveform & manual text fallback',
+    timing: 'Up to 45 s capture',
+    featured: true,
+  },
+  {
+    number: '2',
+    title: 'Inspect transcript',
+    body: 'Groq Whisper transcribes speech in sub-seconds. Customers can edit and confirm before dispatch.',
+    output: 'Editable transcript & category preview',
+    timing: 'Sub-second STT',
+    featured: false,
+  },
+  {
+    number: '3',
+    title: 'Extract and route',
+    body: 'Gemini extracts category, root cause, and priority under deterministic Python policy rules.',
+    output: 'Pydantic v2 ticket & team assignment',
+    timing: 'Single API pass',
+    featured: false,
+  },
+  {
+    number: '4',
+    title: 'Reference & reply',
+    body: 'The customer receives a reference number, spoken confirmation, and a real-time status page.',
+    output: 'VD- ID, SpeechSynthesis & /track URL',
+    timing: 'Immediate on submit',
+    featured: false,
+  },
+];
+
+const SECONDARY_CAPABILITIES = [
+  {
+    title: 'Deterministic business rules',
+    fact: 'Python policy rules enforce routing invariants, detect duplicate complaints, and prevent category hallucinations.',
+  },
+  {
+    title: 'Operations console',
+    fact: 'Support managers oversee ticket queues, inspect customer transcripts, monitor department capacity, and review audit logs.',
+  },
+];
 
 export default function Home() {
   return (
-    <div className="bg-[#F8FAFD] flex flex-col min-h-screen">
-      {/* ─────────────────────────────────────────────────────────────────── */}
-      {/* 1. Hero Section: Stripe Precision Financial-Grade Grievance Intake */}
-      {/* ─────────────────────────────────────────────────────────────────── */}
-      <section className="bg-gradient-to-b from-[#FFFFFF] via-[#F8FAFD] to-[#F6F9FC] border-b border-[#E3ECF7] pt-14 sm:pt-20 pb-20">
-        <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left Column: Headline, Subheading, CTAs */}
-          <div className="lg:col-span-7 space-y-6 text-left">
-            {/* Eyebrow Context Pill */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F2F0FE] text-[#533AFD] border border-[#CBC7FD]/50 text-xs font-semibold">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Voice grievance dispatch platform</span>
-            </div>
-
-            {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-semibold text-[#061B31] tracking-tightest leading-[1.05]">
-              Customer grievances, filed by voice
+    <div className="bg-[#eceef1] text-[#081e1c] flex flex-col">
+      {/* 1. First Screen */}
+      <section className="bg-[#eceef1] border-b border-[#bececd] pt-10 sm:pt-14 pb-16 sm:pb-20">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-10 items-start">
+          {/* Headline spans wide so 5 words read cleanly at desktop scale */}
+          <div className="lg:col-span-11 text-left">
+            <h1
+              className="font-semibold text-[#081e1c] text-[clamp(40px,6.4vw,92px)] leading-[1.02] tracking-[-0.03em]"
+              style={{ textWrap: 'balance' }}
+            >
+              45-second spoken disputes, routed directly.
             </h1>
+          </div>
 
-            {/* Description */}
-            <p className="text-base sm:text-lg text-[#30313D] max-w-xl leading-relaxed">
-              Customers explain issues naturally in their own spoken words. VoxDesk transcribes speech in sub-seconds, extracts structured complaint intents, and dispatches the ticket directly to the assigned department.
+          {/* Left Column: Customer context, single accent button + plain link */}
+          <div className="lg:col-span-5 text-left">
+            <p className="text-[17px] leading-[1.55] text-[#081e1c] max-w-[42ch]">
+              Speak naturally for up to 45 seconds instead of filling out a support form. Groq Whisper transcribes the recording, Gemini structures the complaint, and Python rules assign a{' '}
+              <span className="tabular-nums font-semibold">VD-</span> ticket to the responsible team.
             </p>
 
-            {/* Action Buttons: Stripe Pill Standard */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link
                 to="/report"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#533AFD] hover:bg-[#635BFF] text-white font-medium text-[15px] shadow-btn transition-all duration-150 ease-out hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[#0570DE]"
+                className="vox-cta min-h-[44px] px-5 py-3 inline-flex items-center justify-center text-[15px]"
               >
-                <Mic className="w-4 h-4 text-white" />
-                <span>Report an issue with voice</span>
-                <ArrowRight className="w-4 h-4 ml-0.5 text-white/80" />
+                Report an issue with voice
               </Link>
 
               <Link
                 to="/track"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-[#F8FAFD] text-[#061B31] font-medium text-[15px] border border-[#D4DEE9] shadow-xs transition-all duration-150 ease-out hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[#0570DE]"
+                className="vox-link min-h-[44px] inline-flex items-center text-[15px] font-semibold underline underline-offset-4 decoration-[#bececd]"
               >
-                <Search className="w-4 h-4 text-[#737373]" />
-                <span>Track a ticket</span>
+                Track a ticket
               </Link>
             </div>
 
-            {/* Technical Meta Row */}
-            <div className="pt-2 flex flex-wrap items-center gap-4 text-xs text-[#737373]">
-              <span className="font-medium text-[#30313D]">Groq Whisper transcription</span>
-              <span className="text-[#D4DEE9]" aria-hidden="true">•</span>
-              <span className="font-medium text-[#30313D]">Zero-login public tracking</span>
-              <span className="text-[#D4DEE9]" aria-hidden="true">•</span>
-              <span className="font-medium text-[#30313D]">Deterministic policy rules</span>
+            <p className="mt-8 text-[14px] leading-[1.55] text-[#455d5b] border border-dashed border-[#bececd] bg-[#ffffff]/70 rounded-[6px] px-4 py-3 max-w-[42ch]">
+              <span className="font-semibold text-[#081e1c]">Marked gap:</span>{' '}
+              Pending owner input describing VoxDesk AI in the exact words a customer uses.
+            </p>
+          </div>
+
+          {/* Right Column: Concrete 44.1 kHz • Mono record first, then plain landscape photo slot */}
+          <div className="lg:col-span-7 space-y-5 text-left">
+            <div className="vox-idea-enter bg-[#ffffff] border border-[#bececd] rounded-[6px] p-5 sm:p-6">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[#bececd] text-[14px]">
+                <span className="font-semibold text-[#081e1c]">Voice intake sample</span>
+                <span className="text-[#455d5b] tabular-nums">44.1 kHz • Mono</span>
+              </div>
+
+              <p className="py-4 text-[17px] leading-[1.55] text-[#081e1c] tabular-nums">
+                “My credit card was charged twice for the monthly subscription on November 2nd. The duplicate charge of $120 has posted to my account. Please initiate a refund.”
+              </p>
+
+              <dl className="pt-3.5 border-t border-[#bececd] grid grid-cols-1 sm:grid-cols-3 gap-4 text-[14px] tabular-nums">
+                <div>
+                  <dt className="text-[#455d5b]">Category</dt>
+                  <dd className="mt-0.5 font-semibold text-[#081e1c]">Billing &amp; payments</dd>
+                </div>
+                <div>
+                  <dt className="text-[#455d5b]">Assigned team</dt>
+                  <dd className="mt-0.5 font-semibold text-[#081e1c]">Billing &amp; Finance</dd>
+                </div>
+                <div>
+                  <dt className="text-[#455d5b]">Reference</dt>
+                  <dd className="mt-0.5 font-semibold text-[#081e1c]">VD-426CC831</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div
+              className="min-h-[140px] bg-[#ffffff] border border-[#bececd] rounded-[6px] p-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4"
+              role="img"
+              aria-label="Placeholder for real photograph of VoxDesk AI in use"
+            >
+              <span className="text-[14px] text-[#455d5b] tabular-nums shrink-0 sm:self-start">
+                Real photo slot · Landscape
+              </span>
+              <p className="text-[14px] leading-[1.55] text-[#081e1c] max-w-[44ch]">
+                Requested from owner: real phone photo of a customer recording a complaint or the named operator reviewing the ticket queue.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Continuous Sequence: From spoken voice to verified ticket */}
+      <section id="how-it-works" className="bg-[#ffffff] border-b border-[#bececd] pt-20 sm:pt-24 pb-16 sm:pb-20">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 text-left">
+          <div className="max-w-[62ch]">
+            <h2
+              className="text-[32px] sm:text-[38px] font-semibold text-[#081e1c] leading-[1.08] tracking-[-0.025em]"
+              style={{ textWrap: 'balance' }}
+            >
+              From spoken voice to verified ticket
+            </h2>
+            <p className="mt-4 text-[17px] leading-[1.55] text-[#455d5b]">
+              One continuous sequence from microphone capture to a trackable{' '}
+              <span className="tabular-nums">VD-</span> reference.
+            </p>
+          </div>
+
+          {/* Continuous 4-stage sequence joined by a single line */}
+          <ol className="mt-12 grid grid-cols-1 lg:grid-cols-[1.65fr_1fr_1fr_1fr] border-l border-[#bececd] lg:border-l-0 lg:border-t lg:border-[#bececd] pl-5 lg:pl-0 gap-y-8 lg:gap-y-0">
+            {WORKFLOW_STEPS.map((step, index) => (
+              <li
+                key={step.number}
+                className={`relative lg:pt-7 ${
+                  index < WORKFLOW_STEPS.length - 1 ? 'lg:pr-8' : ''
+                }`}
+              >
+                {/* Node marker on the connecting line */}
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[25px] top-1.5 lg:left-0 lg:-top-[5px] w-[9px] h-[9px] rounded-[2px] bg-[#081e1c]"
+                />
+
+                <div className="flex items-baseline gap-2.5 text-[14px] text-[#455d5b] tabular-nums">
+                  <span className="font-semibold text-[#081e1c]">{step.number}.</span>
+                  <span>{step.timing}</span>
+                </div>
+
+                <h3
+                  className={`mt-2 font-semibold text-[#081e1c] tracking-[-0.015em] ${
+                    step.featured ? 'text-[22px] sm:text-[24px]' : 'text-[18px]'
+                  }`}
+                >
+                  {step.title}
+                </h3>
+
+                <p
+                  className={`mt-2.5 leading-[1.55] ${
+                    step.featured
+                      ? 'text-[17px] text-[#081e1c] max-w-[42ch]'
+                      : 'text-[15px] text-[#455d5b]'
+                  }`}
+                >
+                  {step.body}
+                </p>
+
+                <p className="mt-3 text-[14px] text-[#455d5b]">
+                  <span className="font-semibold text-[#081e1c]">Output:</span> {step.output}
+                </p>
+              </li>
+            ))}
+          </ol>
+
+          <p className="mt-10 text-[14px] leading-[1.55] text-[#455d5b] border border-dashed border-[#bececd] rounded-[6px] px-4 py-3 max-w-[68ch]">
+            <span className="font-semibold text-[#081e1c]">Marked gap:</span>{' '}
+            Pending one named customer or support lead willing to vouch for spoken intake here.
+          </p>
+        </div>
+      </section>
+
+      {/* 3. Rows + Single --field Block: Engineered for reliable ticket dispatch */}
+      <section id="features" className="bg-[#eceef1] pt-20 sm:pt-24 pb-16 sm:pb-20">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 text-left">
+          <div className="max-w-[62ch]">
+            <h2
+              className="text-[32px] sm:text-[38px] font-semibold text-[#081e1c] leading-[1.08] tracking-[-0.025em]"
+              style={{ textWrap: 'balance' }}
+            >
+              Engineered for reliable ticket dispatch
+            </h2>
+          </div>
+
+          {/* Single --field block on the page: Speech-to-text architecture (given the most room) */}
+          <div className="mt-10 bg-[#7c2623] text-[#ffffff] rounded-[6px] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-4 items-start">
+            <div className="lg:col-span-5">
+              <h3 className="text-[24px] sm:text-[28px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#ffffff]">
+                Speech-to-text architecture
+              </h3>
+            </div>
+            <div className="lg:col-span-7 space-y-3">
+              <p className="text-[17px] leading-[1.55] text-[#ffffff]">
+                Groq Whisper Turbo transcribes speech in sub-seconds. Built-in fallback to manual text entry ensures accessibility in any environment.
+              </p>
+              <p className="text-[14px] leading-[1.55] text-[#ffffff] tabular-nums">
+                Supports WebM, WAV, MP3, M4A, FLAC, and OGG voice captures up to 45 seconds.
+              </p>
             </div>
           </div>
 
-          {/* Right Column: Acoustic Grievance Console Card (Stripe Elevated Card) */}
-          <div className="lg:col-span-5">
-            <div className="bg-white rounded-[18px] border border-[#D4DEE9]/80 p-6 shadow-md hover:shadow-lg transition-shadow duration-200 space-y-4">
-              {/* Header with Acoustic Intake Stamp */}
-              <div className="flex items-center justify-between pb-3 border-b border-[#E3ECF7]">
-                <div className="flex items-center gap-2.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#533AFD] animate-pulse"></span>
-                  <span className="text-xs font-semibold text-[#061B31]">Acoustic intake console</span>
+          {/* Hairline-divided specification rows: title left, concrete fact right */}
+          <div className="mt-4 border-t border-[#bececd]">
+            {SECONDARY_CAPABILITIES.map((row) => (
+              <div
+                key={row.title}
+                className="py-7 border-b border-[#bececd] grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-3 items-baseline"
+              >
+                <div className="lg:col-span-5">
+                  <h3 className="text-[22px] sm:text-[24px] font-semibold leading-[1.15] tracking-[-0.02em] text-[#081e1c]">
+                    {row.title}
+                  </h3>
                 </div>
-                <span className="text-[11px] font-mono text-[#533AFD] bg-[#F2F0FE] px-2.5 py-0.5 rounded-full border border-[#CBC7FD]/60 font-medium">
-                  44.1 kHz • Mono
-                </span>
-              </div>
-
-              {/* Acoustic Spectrum Display */}
-              <div className="p-4 rounded-xl bg-[#F8FAFD] border border-[#E3ECF7] space-y-3">
-                <div className="flex items-center justify-between text-[11px] font-mono text-[#737373]">
-                  <span>Input level</span>
-                  <span className="text-[#0570DE] font-semibold">-14 dBFS</span>
-                </div>
-
-                {/* Discrete Frequency Spectrum Bars in Stripe Violet & Blue */}
-                <div className="flex items-end justify-between gap-1.5 h-12 py-1">
-                  {[28, 45, 72, 88, 96, 75, 58, 92, 66, 44, 32, 55, 80, 48, 35].map((level, i) => (
-                    <span
-                      key={i}
-                      className="flex-1 rounded-t-sm transition-all duration-150"
-                      style={{
-                        height: `${level}%`,
-                        backgroundColor: i % 2 === 0 ? '#533AFD' : '#0073E6',
-                        opacity: 0.85,
-                      }}
-                    />
-                  ))}
-                </div>
-
-                <div className="pt-2.5 border-t border-[#E3ECF7]">
-                  <p className="text-xs text-[#30313D] leading-relaxed font-sans">
-                    "My credit card was charged twice for the monthly subscription on November 2nd. The duplicate charge of $120 has posted to my account. Please initiate a refund."
+                <div className="lg:col-span-7">
+                  <p className="text-[17px] leading-[1.55] text-[#455d5b]">
+                    {row.fact}
                   </p>
                 </div>
               </div>
-
-              {/* Extraction Ledger Rows */}
-              <div className="space-y-1.5 text-xs">
-                <div className="flex items-center justify-between py-2 px-3 rounded-lg bg-[#F6F9FC] border border-[#E3ECF7]/80">
-                  <span className="text-[#737373]">Category</span>
-                  <span className="font-semibold text-[#061B31]">Billing & payments</span>
-                </div>
-                <div className="flex items-center justify-between py-2 px-3 rounded-lg bg-[#F6F9FC] border border-[#E3ECF7]/80">
-                  <span className="text-[#737373]">Assigned team</span>
-                  <span className="font-semibold text-[#533AFD]">Billing & Finance</span>
-                </div>
-                <div className="flex items-center justify-between py-2 px-3 rounded-lg bg-[#F6F9FC] border border-[#E3ECF7]/80">
-                  <span className="text-[#737373]">Ticket reference</span>
-                  <span className="font-mono text-[#061B31] font-semibold">VD-426CC831</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────────────── */}
-      {/* 2. How It Works (Workflow Pass) */}
-      {/* ─────────────────────────────────────────────────────────────────── */}
-      <section id="how-it-works" className="py-20 sm:py-24 border-b border-[#E3ECF7] bg-[#F8FAFD]">
-        <div className="max-w-6xl mx-auto px-4 text-center">
-          <div className="max-w-2xl mx-auto space-y-2.5 mb-14">
-            <span className="text-xs font-semibold text-[#533AFD] tracking-wide uppercase">
-              Workflow
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-semibold text-[#061B31] tracking-tight">
-              From spoken voice to verified ticket
-            </h2>
-            <p className="text-[#30313D] text-sm sm:text-base leading-relaxed">
-              Four steps from the first spoken sentence to an audit-logged departmental dispatch.
-            </p>
+            ))}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 text-left">
-            {/* Step 1 */}
-            <div className="bg-white border border-[#D4DEE9]/80 rounded-[18px] p-6 shadow-sm hover:shadow-md transition-all duration-150 flex flex-col justify-between">
-              <div className="space-y-3">
-                <div className="w-9 h-9 rounded-full bg-[#F2F0FE] text-[#533AFD] border border-[#CBC7FD]/60 flex items-center justify-center font-mono font-semibold text-xs">
-                  01
-                </div>
-                <h3 className="text-base font-semibold text-[#061B31]">Record grievance</h3>
-                <p className="text-xs text-[#30313D] leading-relaxed">
-                  Speak naturally for up to 45 seconds. Live visualizer and waveform feedback confirm voice capture.
-                </p>
-              </div>
-              <div className="mt-5 pt-3 border-t border-[#E3ECF7] flex items-center gap-1.5 text-xs text-[#737373] font-mono">
-                <Mic className="w-3.5 h-3.5 text-[#533AFD]" />
-                <span>MediaRecorder WebM</span>
-              </div>
-            </div>
-
-            {/* Step 2 */}
-            <div className="bg-white border border-[#D4DEE9]/80 rounded-[18px] p-6 shadow-sm hover:shadow-md transition-all duration-150 flex flex-col justify-between">
-              <div className="space-y-3">
-                <div className="w-9 h-9 rounded-full bg-[#F2F0FE] text-[#533AFD] border border-[#CBC7FD]/60 flex items-center justify-center font-mono font-semibold text-xs">
-                  02
-                </div>
-                <h3 className="text-base font-semibold text-[#061B31]">Inspect transcript</h3>
-                <p className="text-xs text-[#30313D] leading-relaxed">
-                  Groq Whisper transcribes speech in sub-seconds. Customers can edit and confirm before dispatch.
-                </p>
-              </div>
-              <div className="mt-5 pt-3 border-t border-[#E3ECF7] flex items-center gap-1.5 text-xs text-[#737373] font-mono">
-                <FileText className="w-3.5 h-3.5 text-[#0073E6]" />
-                <span>Customer verification</span>
-              </div>
-            </div>
-
-            {/* Step 3 */}
-            <div className="bg-white border border-[#D4DEE9]/80 rounded-[18px] p-6 shadow-sm hover:shadow-md transition-all duration-150 flex flex-col justify-between">
-              <div className="space-y-3">
-                <div className="w-9 h-9 rounded-full bg-[#F2F0FE] text-[#533AFD] border border-[#CBC7FD]/60 flex items-center justify-center font-mono font-semibold text-xs">
-                  03
-                </div>
-                <h3 className="text-base font-semibold text-[#061B31]">Extract and route</h3>
-                <p className="text-xs text-[#30313D] leading-relaxed">
-                  Gemini extracts category, root cause, and priority under deterministic Python policy rules.
-                </p>
-              </div>
-              <div className="mt-5 pt-3 border-t border-[#E3ECF7] flex items-center gap-1.5 text-xs text-[#737373] font-mono">
-                <Cpu className="w-3.5 h-3.5 text-[#FF6118]" />
-                <span>Pydantic v2 schema</span>
-              </div>
-            </div>
-
-            {/* Step 4 */}
-            <div className="bg-white border border-[#D4DEE9]/80 rounded-[18px] p-6 shadow-sm hover:shadow-md transition-all duration-150 flex flex-col justify-between">
-              <div className="space-y-3">
-                <div className="w-9 h-9 rounded-full bg-[#F2F0FE] text-[#533AFD] border border-[#CBC7FD]/60 flex items-center justify-center font-mono font-semibold text-xs">
-                  04
-                </div>
-                <h3 className="text-base font-semibold text-[#061B31]">Reference & reply</h3>
-                <p className="text-xs text-[#30313D] leading-relaxed">
-                  The customer receives a reference number, spoken confirmation, and a real-time status page.
-                </p>
-              </div>
-              <div className="mt-5 pt-3 border-t border-[#E3ECF7] flex items-center gap-1.5 text-xs text-[#737373] font-mono">
-                <Volume2 className="w-3.5 h-3.5 text-[#00D66F]" />
-                <span>SpeechSynthesis audio</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────────────── */}
-      {/* 3. Core Capabilities */}
-      {/* ─────────────────────────────────────────────────────────────────── */}
-      <section id="features" className="py-20 sm:py-24 bg-white border-b border-[#E3ECF7]">
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="max-w-2xl mx-auto text-center space-y-2.5 mb-14">
-            <span className="text-xs font-semibold text-[#533AFD] tracking-wide uppercase">
-              Capabilities
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-semibold text-[#061B31] tracking-tight">
-              Engineered for reliable ticket dispatch
-            </h2>
-            <p className="text-[#30313D] text-sm sm:text-base leading-relaxed">
-              Every step is auditable, deterministic, and built on low-latency infrastructure.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-7 rounded-[18px] border border-[#D4DEE9]/80 bg-[#F8FAFD] shadow-sm hover:shadow-md transition-shadow space-y-3">
-              <div className="w-10 h-10 rounded-full bg-[#F2F0FE] text-[#533AFD] border border-[#CBC7FD]/50 flex items-center justify-center">
-                <Mic className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-semibold text-[#061B31]">Speech-to-text architecture</h3>
-              <p className="text-xs text-[#30313D] leading-relaxed">
-                Groq Whisper Turbo transcribes speech in sub-seconds. Built-in fallback to manual text entry ensures accessibility in any environment.
-              </p>
-            </div>
-
-            <div className="p-7 rounded-[18px] border border-[#D4DEE9]/80 bg-[#F8FAFD] shadow-sm hover:shadow-md transition-shadow space-y-3">
-              <div className="w-10 h-10 rounded-full bg-[#EBF5FE] text-[#0073E6] border border-[#B8DBFC] flex items-center justify-center">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-semibold text-[#061B31]">Deterministic business rules</h3>
-              <p className="text-xs text-[#30313D] leading-relaxed">
-                Python policy rules enforce routing invariants, detect duplicate complaints, and prevent category hallucinations.
-              </p>
-            </div>
-
-            <div className="p-7 rounded-[18px] border border-[#D4DEE9]/80 bg-[#F8FAFD] shadow-sm hover:shadow-md transition-shadow space-y-3">
-              <div className="w-10 h-10 rounded-full bg-[#E6F9F0] text-[#008A4B] border border-[#A3F0C8] flex items-center justify-center">
-                <Building2 className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-semibold text-[#061B31]">Operations console</h3>
-              <p className="text-xs text-[#30313D] leading-relaxed">
-                Support managers oversee ticket queues, inspect customer transcripts, monitor department capacity, and review audit logs.
-              </p>
-            </div>
-          </div>
+          <p className="mt-8 text-[14px] leading-[1.55] text-[#455d5b] border border-dashed border-[#bececd] bg-[#ffffff]/70 rounded-[6px] px-4 py-3 max-w-[68ch]">
+            <span className="font-semibold text-[#081e1c]">Marked gap:</span>{' '}
+            Pending one verified VoxDesk AI SLA, routing rate, or operating fact from the owner that no competitor can print.
+          </p>
         </div>
       </section>
     </div>

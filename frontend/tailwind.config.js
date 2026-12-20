@@ -90,19 +90,16 @@ export default {
       },
       fontFamily: {
         sans: [
-          'Sohne',
+          'Epilogue',
           '-apple-system',
           'BlinkMacSystemFont',
           'Segoe UI',
-          'Helvetica Neue',
-          'Arial',
           'sans-serif',
         ],
         mono: [
+          'Epilogue',
           'Source Code Pro',
           'SF Mono',
-          'JetBrains Mono',
-          'Roboto Mono',
           'Menlo',
           'monospace',
         ],

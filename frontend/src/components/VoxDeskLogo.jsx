@@ -20,7 +20,7 @@ export default function VoxDeskLogo({ size = 'md', className = '', theme = 'ligh
   return (
     <div className={`inline-flex items-center gap-2.5 select-none ${className}`}>
       {/* Equalizer / Audio Intake Icon in Stripe Violet */}
-      <div className={`${iconSize} rounded-[10px] bg-[#533AFD] text-white flex items-center justify-center p-1.5 shadow-sm shrink-0`}>
+      <div className={`${iconSize} rounded-[6px] bg-[#533AFD] text-white flex items-center justify-center p-1.5 shrink-0`}>
         <svg
           viewBox="0 0 24 24"
           fill="none"
