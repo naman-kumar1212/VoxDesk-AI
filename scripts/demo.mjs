@@ -45,7 +45,7 @@ function sleep(ms) {
 
 /**
  * Injects a visual cursor and a floating caption banner into the browser DOM
- * adhering to the Stripe Design System styling.
+ * aligned with VoxDesk AI's Epilogue / ground-ink-accent system.
  */
 async function injectOverlays(page) {
   await page.evaluate(() => {
@@ -55,7 +55,7 @@ async function injectOverlays(page) {
     container.id = 'voxdesk-demo-overlays';
     container.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9999999;';
 
-    // 1. Stripe Violet Visual Cursor
+    // 1. Accent Visual Cursor
     const cursor = document.createElement('div');
     cursor.id = 'voxdesk-cursor';
     cursor.style.cssText = `
@@ -65,16 +65,16 @@ async function injectOverlays(page) {
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      border: 2px solid #533AFD;
-      background: rgba(83, 58, 253, 0.24);
-      box-shadow: 0 4px 16px rgba(83, 58, 253, 0.35);
+      border: 2px solid #993430;
+      background: rgba(153, 52, 48, 0.20);
+      box-shadow: 0 4px 12px rgba(8, 30, 28, 0.18);
       pointer-events: none;
       transform: translate(-100px, -100px);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.12s ease;
+      transition: transform 0.22s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.14s ease;
       z-index: 9999999;
     `;
 
-    // 2. Stripe Deep Ink Caption Pill
+    // 2. Ink Caption Bar (6px radius, Epilogue)
     const caption = document.createElement('div');
     caption.id = 'voxdesk-caption';
     caption.style.cssText = `
@@ -82,26 +82,25 @@ async function injectOverlays(page) {
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(6, 27, 49, 0.94);
+      background: rgba(8, 30, 28, 0.94);
       color: #FFFFFF;
-      border: 1px solid rgba(227, 236, 247, 0.3);
-      border-radius: 9999px;
-      padding: 8px 20px;
-      font-family: 'Sohne', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      border: 1px solid #bececd;
+      border-radius: 6px;
+      padding: 8px 18px;
+      font-family: 'Epilogue', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      box-shadow: 0 12px 30px rgba(6, 27, 49, 0.35);
-      backdrop-filter: blur(12px);
-      transition: opacity 0.16s ease;
+      box-shadow: 0 12px 28px rgba(8, 30, 28, 0.24);
+      transition: opacity 0.16s cubic-bezier(0.23, 1, 0.32, 1);
       opacity: 0;
       z-index: 9999998;
     `;
 
     caption.innerHTML = `
-      <span style="width: 8px; height: 8px; border-radius: 50%; background: #00D66F; box-shadow: 0 0 8px #00D66F; display: inline-block;"></span>
+      <span style="width: 7px; height: 7px; border-radius: 2px; background: #993430; display: inline-block;"></span>
       <span id="voxdesk-caption-text">VoxDesk AI</span>
     `;
 
@@ -167,7 +166,7 @@ async function animatedClick(page, selector) {
   // Quick press animation
   await page.evaluate(() => {
     const c = document.getElementById('voxdesk-cursor');
-    if (c) c.style.background = 'rgba(83, 58, 253, 0.6)';
+    if (c) c.style.background = 'rgba(153, 52, 48, 0.55)';
   });
   await sleep(50);
 
@@ -175,7 +174,7 @@ async function animatedClick(page, selector) {
 
   await page.evaluate(() => {
     const c = document.getElementById('voxdesk-cursor');
-    if (c) c.style.background = 'rgba(83, 58, 253, 0.24)';
+    if (c) c.style.background = 'rgba(153, 52, 48, 0.20)';
   });
   await sleep(80);
 }
@@ -210,7 +209,7 @@ async function smoothScroll(page, targetY, durationMs = 700) {
 
 async function main() {
   console.log('===============================================================');
-  console.log(' VoxDesk AI — Stripe Design System Walkthrough Suite');
+  console.log(' VoxDesk AI — Product Walkthrough & Screenshot Suite');
   console.log(` Target Site : ${BASE_URL}`);
   console.log(' Viewport    : 1440×900 @ 2x device scale');
   console.log(' Output Video: demo-assets/voxdesk-demo.webm');
@@ -238,8 +237,9 @@ async function main() {
     hasTouch: true,
   });
   const mobilePage = await mobileContext.newPage();
-  await mobilePage.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
-  await sleep(800);
+  await mobilePage.goto(BASE_URL, { waitUntil: 'networkidle' });
+  await mobilePage.evaluate(() => document.fonts.ready);
+  await sleep(450);
   const mobilePath = path.join(DEMO_ASSETS_DIR, 'mobile-viewport.png');
   await mobilePage.screenshot({ path: mobilePath });
   console.log(`  ✓ Saved ${mobilePath}`);
@@ -263,41 +263,46 @@ async function main() {
   const startTime = Date.now();
 
   try {
-    // ── SCENE 1: HERO & VALUE PROPOSITION (0:00 - 0:06) ──────────────────────
+    // ── SCENE 1: HERO & VALUE PROPOSITION (0:00 - 0:08) ──────────────────────
     console.log('[Scene 1] Landing Page & Hero Section...');
-    await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
+    await page.goto(BASE_URL, { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready);
     await injectOverlays(page);
-    await setCaption(page, 'Voice-first customer grievance automation for modern enterprise');
-    await moveCursor(page, 720, 320);
-    await sleep(600);
+    await setCaption(page, '45-second spoken disputes, routed directly');
+    await moveCursorTo(page, 'a[href="/report"]:has-text("Report an issue with voice")');
+    await sleep(550);
 
     console.log('  -> Capturing demo-assets/hero.png');
     const heroPath = path.join(DEMO_ASSETS_DIR, 'hero.png');
     await page.screenshot({ path: heroPath });
     console.log(`  ✓ Saved ${heroPath}`);
 
-    // Quick glance at acoustic intake console card and workflow
-    await moveCursorTo(page, 'text=Acoustic intake console');
-    await sleep(400);
+    // Focus on the 44.1 kHz • Mono specimen, continuous sequence, and dispatch architecture
+    await moveCursorTo(page, 'text=44.1 kHz • Mono');
+    await sleep(350);
 
-    await setCaption(page, 'Automated pipeline: Speech → Groq Whisper → Gemini classification');
-    await smoothScroll(page, 520, 500);
-    await sleep(600);
+    await setCaption(page, 'Continuous sequence: voice capture → transcript → deterministic rules');
+    await smoothScroll(page, 720, 450);
+    await sleep(500);
 
-    await smoothScroll(page, 0, 500);
-    await sleep(400);
+    await setCaption(page, 'Groq Whisper Turbo transcription & deterministic Python routing');
+    await smoothScroll(page, 1340, 450);
+    await sleep(500);
 
-    // ── SCENE 2: VOICE RECORDING & INTAKE (0:06 - 0:13) ──────────────────────
+    await smoothScroll(page, 0, 400);
+    await sleep(300);
+
+    // ── SCENE 2: VOICE RECORDING & INTAKE (0:08 - 0:15) ──────────────────────
     console.log('[Scene 2] Grievance Intake Desk (/report)...');
-    await setCaption(page, 'Initiating customer grievance intake...');
-    await animatedClick(page, 'a[href="/report"]');
+    await setCaption(page, 'Initiating 45-second voice grievance intake...');
+    await animatedClick(page, 'a[href="/report"]:has-text("Report an issue with voice")');
     await page.waitForURL('**/report', { timeout: 8000 });
     await injectOverlays(page);
-    await sleep(400);
+    await sleep(350);
 
     await setCaption(page, 'Step 1 — Real-time speech recording with live frequency meter');
     await moveCursorTo(page, 'button[aria-label*="voice recording"]');
-    await sleep(600);
+    await sleep(450);
 
     console.log('  -> Capturing demo-assets/voice-recording.png');
     const voiceRecordingPath = path.join(DEMO_ASSETS_DIR, 'voice-recording.png');
@@ -307,21 +312,21 @@ async function main() {
     // Switch to manual text tab for clear, deterministic demonstration
     await setCaption(page, 'Accessible text mode with real-time intent heuristics');
     await animatedClick(page, 'button:has-text("Manual text")');
-    await sleep(300);
+    await sleep(200);
 
     const complaintText =
       'Duplicate charge of $120.00 posted on November 2nd. Please refund the extra billing fee.';
-    await animatedType(page, '#manual-transcript', complaintText, 14);
-    await sleep(400);
+    await animatedType(page, '#manual-transcript', complaintText, 6);
+    await sleep(250);
 
     await setCaption(page, 'Submitting customer grievance for AI categorization...');
     await animatedClick(page, 'button:has-text("Review & submit")');
 
-    // ── SCENE 3: TRANSCRIPT REVIEW & INTENT PREVIEW (0:13 - 0:20) ────────────
+    // ── SCENE 3: TRANSCRIPT REVIEW & INTENT PREVIEW (0:15 - 0:21) ────────────
     console.log('[Scene 3] Transcript Verification & Intelligent Routing (/review)...');
     await page.waitForURL('**/review', { timeout: 10000 });
     await injectOverlays(page);
-    await sleep(500);
+    await sleep(400);
 
     console.log('  -> Capturing demo-assets/transcript-review.png');
     const transcriptReviewPath = path.join(DEMO_ASSETS_DIR, 'transcript-review.png');
@@ -330,23 +335,23 @@ async function main() {
 
     await setCaption(page, 'Step 2 — Gemini classification & department dispatch telemetry');
     await moveCursorTo(page, 'text=Detected Category, text=Domain / Category');
-    await sleep(500);
+    await sleep(350);
     await moveCursorTo(page, 'text=Assigned Department');
-    await sleep(400);
+    await sleep(300);
 
-    await setCaption(page, 'Confirming ticket registration into atomic database ledger...');
+    await setCaption(page, 'Confirming ticket registration into PostgreSQL ledger...');
     await animatedClick(page, 'button:has-text("Submit grievance")');
 
-    // ── SCENE 4: TICKET CONFIRMATION & STAMP (0:20 - 0:26) ───────────────────
+    // ── SCENE 4: TICKET CONFIRMATION & STAMP (0:21 - 0:27) ───────────────────
     console.log('[Scene 4] Ticket Registration & Audio Playback (/confirmation)...');
     try {
-      await page.waitForURL('**/confirmation', { timeout: 12000 });
+      await page.waitForURL('**/confirmation', { timeout: 25000 });
     } catch {
       console.log('  -> Navigating directly to /confirmation for visual walkthrough');
       await page.goto(`${BASE_URL}/confirmation`, { waitUntil: 'domcontentloaded' });
     }
     await injectOverlays(page);
-    await sleep(600);
+    await sleep(450);
 
     console.log('  -> Capturing demo-assets/ticket-confirmation.png');
     const ticketConfirmationPath = path.join(DEMO_ASSETS_DIR, 'ticket-confirmation.png');
@@ -355,24 +360,31 @@ async function main() {
 
     await setCaption(page, 'Step 3 — Atomic ticket stamp & synthesized verbal confirmation');
     await moveCursorTo(page, 'text=Reference ID, text=Ticket reference');
-    await sleep(600);
-
-    await moveCursorTo(page, 'button:has-text("Replay"), button:has-text("Mute"), button:has-text("Replay voice")');
-    await sleep(500);
+    await sleep(450);
 
     await setCaption(page, 'Navigating to public ticket lifecycle tracker...');
     const trackBtn = page.locator('a[href*="/track"], a:has-text("Track ticket online")').first();
-    if (await trackBtn.isVisible({ timeout: 6000 }).catch(() => false)) {
+    if (await trackBtn.isVisible({ timeout: 2500 }).catch(() => false)) {
       await animatedClick(page, 'a[href*="/track"], a:has-text("Track ticket online")');
     } else {
       await page.goto(`${BASE_URL}/track`, { waitUntil: 'domcontentloaded' });
     }
 
-    // ── SCENE 5: PUBLIC TICKET TRACKING (0:26 - 0:31) ────────────────────────
+    // ── SCENE 5: PUBLIC TICKET TRACKING (0:27 - 0:32) ────────────────────────
     console.log('[Scene 5] Public Ticket Tracking (/track)...');
-    await page.waitForURL('**/track*', { timeout: 10000 }).catch(() => {});
+    await page.waitForURL('**/track*', { timeout: 8000 }).catch(() => {});
     await injectOverlays(page);
-    await sleep(600);
+    await sleep(350);
+
+    // Ensure a real ticket milestone view is rendered if /track opened without query param
+    const hasMilestones = await page.locator('text=Lifecycle milestones').isVisible({ timeout: 1500 }).catch(() => false);
+    if (!hasMilestones) {
+      await setCaption(page, 'Querying public VD- ticket status without login');
+      await animatedType(page, 'input[placeholder*="VD-"]', 'VD-493BD16A', 8);
+      await animatedClick(page, 'button[type="submit"]:has-text("Track ticket")');
+      await page.waitForSelector('text=Lifecycle milestones', { timeout: 10000 }).catch(() => {});
+      await sleep(350);
+    }
 
     console.log('  -> Capturing demo-assets/public-tracking.png');
     const publicTrackingPath = path.join(DEMO_ASSETS_DIR, 'public-tracking.png');
@@ -381,50 +393,56 @@ async function main() {
 
     await setCaption(page, 'Public Tracker — Real-time milestone progression & audit log');
     await moveCursorTo(page, 'text=Lifecycle milestones');
-    await sleep(500);
-    await moveCursorTo(page, 'text=Assigned department');
-    await sleep(600);
+    await sleep(350);
 
-    // ── SCENE 6: ADMIN OPERATIONAL CONSOLE (0:31 - 0:42) ─────────────────────
+    // ── SCENE 6: ADMIN OPERATIONAL CONSOLE (0:32 - 0:44) ─────────────────────
     console.log('[Scene 6] Administrative Operations Console (/admin)...');
     await page.goto(`${BASE_URL}/admin`, { waitUntil: 'domcontentloaded' });
     await injectOverlays(page);
-    await sleep(400);
+    await sleep(300);
 
     const emailInput = page.locator('#admin-email');
     if (await emailInput.isVisible({ timeout: 3000 }).catch(() => false)) {
-      await setCaption(page, 'Enterprise access control — Supabase authentication');
-      await animatedType(page, '#admin-email', 'admin@voxdesk.ai', 12);
+      await setCaption(page, 'Operations access control — Supabase authentication');
+      await animatedType(page, '#admin-email', 'admin@voxdesk.ai', 6);
+      await sleep(80);
+      await animatedType(page, '#admin-password', 'AdminVoxDesk2026!', 6);
       await sleep(100);
-      await animatedType(page, '#admin-password', 'AdminVoxDesk2026!', 12);
-      await sleep(150);
       await animatedClick(page, 'button[type="submit"]');
       await page.waitForSelector('text=Total Tickets', { timeout: 12000 }).catch(() => {});
     }
 
     await injectOverlays(page);
-    await sleep(500);
-    await setCaption(page, 'Operational overview: 6 live KPIs, queue health & department load');
+    await sleep(450);
+    await setCaption(page, 'Operational overview: live KPIs, queue health & department load');
     await moveCursorTo(page, 'text=Total Tickets');
-    await sleep(500);
+    await sleep(400);
 
     console.log('  -> Capturing demo-assets/admin-dashboard.png');
     const adminDashboardPath = path.join(DEMO_ASSETS_DIR, 'admin-dashboard.png');
     await page.screenshot({ path: adminDashboardPath });
     console.log(`  ✓ Saved ${adminDashboardPath}`);
 
-    // Quick tab hops to capture the remaining admin screenshots
     // Tickets tab
-    await setCaption(page, 'Tickets management: paginated queue, multi-filters & triage drawer');
+    await setCaption(page, 'Tickets management: paginated queue, filters & triage drawer');
     await animatedClick(page, 'button:has-text("Tickets")');
-    await sleep(500);
+    await page.waitForSelector('tbody td:has-text("VD-")', { timeout: 10000 }).catch(() => {});
+    await sleep(350);
     console.log('  -> Capturing demo-assets/admin-tickets.png');
     const adminTicketsPath = path.join(DEMO_ASSETS_DIR, 'admin-tickets.png');
     await page.screenshot({ path: adminTicketsPath });
     console.log(`  ✓ Saved ${adminTicketsPath}`);
 
-    // Analytics tab
+    // Analytics tab (select All Time so full dataset charts render)
+    await setCaption(page, 'Statistical analytics: Matplotlib volume, status & department charts');
     await animatedClick(page, 'button:has-text("Analytics")');
+    await page.waitForSelector('button:has-text("All Time")', { timeout: 5000 }).catch(() => {});
+    await animatedClick(page, 'button:has-text("All Time")');
+    await page.waitForFunction(() => {
+      const updating = document.body.innerText.includes('Updating...');
+      const imgs = Array.from(document.querySelectorAll('img[src^="blob:"]'));
+      return !updating && imgs.length >= 2 && imgs.every((img) => img.complete && img.naturalWidth > 0);
+    }, { timeout: 20000 }).catch(() => {});
     await sleep(600);
     console.log('  -> Capturing demo-assets/admin-analytics.png');
     const adminAnalyticsPath = path.join(DEMO_ASSETS_DIR, 'admin-analytics.png');
@@ -432,16 +450,20 @@ async function main() {
     console.log(`  ✓ Saved ${adminAnalyticsPath}`);
 
     // Departments tab
+    await setCaption(page, 'Departments directory: active capacity & workload distribution');
     await animatedClick(page, 'button:has-text("Departments")');
-    await sleep(500);
+    await page.waitForSelector('text=total tickets', { timeout: 8000 }).catch(() => {});
+    await sleep(350);
     console.log('  -> Capturing demo-assets/admin-departments.png');
     const adminDepartmentsPath = path.join(DEMO_ASSETS_DIR, 'admin-departments.png');
     await page.screenshot({ path: adminDepartmentsPath });
     console.log(`  ✓ Saved ${adminDepartmentsPath}`);
 
     // Users tab
+    await setCaption(page, 'Staff RBAC directory: roles, departments & status controls');
     await animatedClick(page, 'button:has-text("Users")');
-    await sleep(500);
+    await page.waitForSelector('tbody td:has-text("admin@voxdesk.ai")', { timeout: 10000 }).catch(() => {});
+    await sleep(350);
     console.log('  -> Capturing demo-assets/admin-users.png');
     const adminUsersPath = path.join(DEMO_ASSETS_DIR, 'admin-users.png');
     await page.screenshot({ path: adminUsersPath });
@@ -449,9 +471,9 @@ async function main() {
 
     // Return to dashboard
     await animatedClick(page, 'button:has-text("Dashboard")');
-    await sleep(400);
-    await setCaption(page, 'VoxDesk AI — Exact, calm, voice-first grievance automation');
-    await sleep(600);
+    await sleep(300);
+    await setCaption(page, 'VoxDesk AI — 45-second spoken disputes, routed directly');
+    await sleep(450);
 
   } catch (err) {
     console.error('Error during demo walkthrough flow:', err);
